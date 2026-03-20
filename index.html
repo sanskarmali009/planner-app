@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A beautifully designed modern daily planner.">
+    <title>Modern Daily Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-calendar-check"></i> Planner</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-view="dashboard">
+                    <i class="fa-solid fa-house"></i> <span>Dashboard</span>
+                </a>
+                <a href="#timetable" class="nav-item" data-view="timetable">
+                    <i class="fa-solid fa-table"></i> <span>Timetable</span>
+                </a>
+                <a href="#tasks" class="nav-item" data-view="tasks">
+                    <i class="fa-solid fa-list-check"></i> <span>Tasks</span>
+                </a>
+                <a href="#dates" class="nav-item" data-view="dates">
+                    <i class="fa-solid fa-star"></i> <span>Important Dates</span>
+                </a>
+                <a href="#notes" class="nav-item" data-view="notes">
+                    <i class="fa-solid fa-note-sticky"></i> <span>Notes</span>
+                </a>
+                <a href="#calendar" class="nav-item" data-view="calendar">
+                    <i class="fa-regular fa-calendar"></i> <span>Calendar</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="btn-icon" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button id="notify-toggle" class="btn-icon" title="Toggle Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="greeting">
+                    <h1 id="greeting-text">Good Morning!</h1>
+                    <p id="current-date">Loading date...</p>
+                </div>
+                <div class="clock">
+                    <h2 id="current-time">--:-- --</h2>
+                </div>
+            </header>
+
+            <div class="view-container">
+                <!-- Dashboard View -->
+                <section id="dashboard" class="view active">
+                    <div class="dashboard-grid">
+                        <div class="glass-card stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-list-check"></i></div>
+                            <div class="stat-info">
+                                <h3>Tasks Today</h3>
+                                <p class="stat-number" id="dash-task-count">0</p>
+                            </div>
+                        </div>
+                        <div class="glass-card stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-star"></i></div>
+                            <div class="stat-info">
+                                <h3>Upcoming Dates</h3>
+                                <p class="stat-number" id="dash-date-count">0</p>
+                            </div>
+                        </div>
+                        <div class="glass-card stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-note-sticky"></i></div>
+                            <div class="stat-info">
+                                <h3>Notes</h3>
+                                <p class="stat-number" id="dash-note-count">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-preview">
+                        <div class="glass-card preview-card">
+                            <div class="card-header">
+                                <h3>Quick Tasks</h3>
+                                <button class="btn-text go-to-tasks">View All <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                            <ul id="quick-tasks-list" class="preview-list"></ul>
+                        </div>
+                        <div class="glass-card preview-card">
+                            <div class="card-header">
+                                <h3>Today's Schedule</h3>
+                                <button class="btn-text go-to-timetable">View Full <i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                            <div id="quick-timetable" class="preview-content"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Timetable View -->
+                <section id="timetable" class="view">
+                    <div class="glass-card full-card">
+                        <div class="card-header">
+                            <div>
+                                <h2>College Timetable</h2>
+                                <p class="subtitle">Your weekly class schedule</p>
+                            </div>
+                            <button id="edit-timetable-btn" class="btn primary"><i class="fa-solid fa-pen"></i> Edit Mode</button>
+                        </div>
+                        <div class="timetable-wrapper">
+                            <table id="timetable-display" class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Monday</th>
+                                        <th>Tuesday</th>
+                                        <th>Wednesday</th>
+                                        <th>Thursday</th>
+                                        <th>Friday</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tasks View -->
+                <section id="tasks" class="view">
+                    <div class="glass-card full-card">
+                        <div class="card-header">
+                            <div>
+                                <h2>Daily Tasks</h2>
+                                <p class="subtitle">Manage your to-dos</p>
+                            </div>
+                        </div>
+                        <form id="add-task-form" class="inline-form">
+                            <div class="input-group">
+                                <i class="fa-solid fa-plus icon"></i>
+                                <input type="text" id="task-input" placeholder="What needs to be done today?" required autocomplete="off">
+                            </div>
+                            <button type="submit" class="btn primary">Add Task</button>
+                        </form>
+                        <div class="tasks-container">
+                            <ul id="tasks-list" class="item-list"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dates View -->
+                <section id="dates" class="view">
+                    <div class="glass-card full-card">
+                        <div class="card-header">
+                            <div>
+                                <h2>Important Dates</h2>
+                                <p class="subtitle">Birthdays, anniversaries, deadlines</p>
+                            </div>
+                        </div>
+                        <form id="add-date-form" class="inline-form">
+                            <div class="input-group">
+                                <i class="fa-solid fa-thumbtack icon"></i>
+                                <input type="text" id="date-title-input" placeholder="Event name" required autocomplete="off">
+                            </div>
+                            <div class="input-group date-group">
+                                <input type="date" id="date-value-input" required>
+                            </div>
+                            <button type="submit" class="btn primary">Add Date</button>
+                        </form>
+                        <div class="dates-container">
+                            <ul id="dates-list" class="item-list grid-list"></ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Notes View -->
+                <section id="notes" class="view">
+                    <div class="glass-card full-card transparent-card">
+                        <div class="card-header space-between">
+                            <div>
+                                <h2>Notes</h2>
+                                <p class="subtitle">Capture your thoughts and ideas</p>
+                            </div>
+                            <button id="add-note-btn" class="btn primary"><i class="fa-solid fa-plus"></i> New Note</button>
+                        </div>
+                        <div class="notes-grid" id="notes-list">
+                            <!-- Notes populated by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Calendar View -->
+                <section id="calendar" class="view">
+                    <div class="glass-card full-card">
+                        <div class="card-header calendar-header">
+                            <h2>Calendar Planner</h2>
+                            <div class="calendar-controls">
+                                <button id="prev-month" class="btn-icon"><i class="fa-solid fa-chevron-left"></i></button>
+                                <h3 id="calendar-month-year">Month Year</h3>
+                                <button id="next-month" class="btn-icon"><i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div class="calendar-wrapper">
+                            <div class="calendar-days-header">
+                                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+                            </div>
+                            <div class="calendar-grid" id="calendar-days">
+                                <!-- Calendar rendering populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Note Modal -->
+    <div id="note-modal" class="modal">
+        <div class="modal-content glass-card large">
+            <div class="modal-header">
+                <h2 id="note-modal-title">Edit Note</h2>
+                <button class="close-modal btn-icon"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="note-form">
+                <input type="hidden" id="note-id">
+                <div class="form-group">
+                    <input type="text" id="note-title" class="modern-input large-text" placeholder="Note Title..." required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <textarea id="note-body" class="modern-input" placeholder="Start typing your note here..." rows="12" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn secondary close-modal-btn">Cancel</button>
+                    <button type="submit" class="btn primary">Save Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Timetable Modal -->
+    <div id="timetable-modal" class="modal">
+        <div class="modal-content glass-card large">
+            <div class="modal-header">
+                <h2>Edit Timetable</h2>
+                <button class="close-modal btn-icon"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="modal-subtitle">Modify your schedule. Leave blank for free periods.</p>
+            <div class="timetable-editor-wrapper">
+                <table id="timetable-editor-table" class="modern-table editor-table">
+                    <thead>
+                        <tr>
+                            <th>Time Slot</th>
+                            <th>Monday</th>
+                            <th>Tuesday</th>
+                            <th>Wednesday</th>
+                            <th>Thursday</th>
+                            <th>Friday</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="timetable-editor-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="form-actions mt-4">
+                <button id="add-timeslot-btn" class="btn secondary"><i class="fa-solid fa-plus"></i> Add Time Slot</button>
+                <div class="right-actions">
+                    <button type="button" class="btn secondary close-modal-btn">Cancel</button>
+                    <button id="save-timetable-btn" class="btn primary">Save Timetable</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <link rel="stylesheet" href="style.css">
+<script src="storage.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
